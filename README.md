@@ -37,13 +37,13 @@ O endpoint `POST /api/login` recebe `username` e `password` em JSON. O React env
 
 ## Contas de teste no Neon
 
-As contas estão cadastradas em **sistema-encomenda → production → neondb**. Inicie o backend normalmente com a configuração desse banco em `backend/.env.local` e use as senhas entregues no chat de cadastro.
+As contas estão cadastradas em **sistema-encomenda → production → neondb**. Inicie o backend normalmente com a configuração desse banco em `backend/.env.local`.
 
-| Perfil | Usuário | Fluxo para testar |
-| --- | --- | --- |
-| Porteiro (`PORTARIA`) | `porteiro.teste` | Registrar encomendas, consultar pendências e confirmar retirada, devolução ou cancelamento. |
-| Morador (`MORADOR`) | `morador.teste` | Acompanhar as próprias encomendas na unidade ativa `TESTE-101` e ler notificações. |
-| Síndico (`ADMIN`) | `sindico.teste` | Consultar encomendas e seu histórico de movimentação. |
+| Perfil | Usuário | Senha | Fluxo para testar |
+| --- | --- | --- | --- |
+| Porteiro (`PORTARIA`) | `porteiro.teste` | `d4nLwvtvmiX4rnTnW96mqWbL49w` | Registrar encomendas, consultar pendências e confirmar retirada, devolução ou cancelamento. |
+| Morador (`MORADOR`) | `morador.teste` | `eAdVo_StdXhHLyqxox6hV6aKbmc` | Acompanhar as próprias encomendas na unidade ativa `TESTE-101` e ler notificações. |
+| Síndico (`ADMIN`) | `sindico.teste` | `e38g0r4sXQL6bkxkUq7Ue_xLoik` | Consultar encomendas e seu histórico de movimentação. |
 
 1. Entre como **porteiro** e registre uma encomenda para **TESTE-101 / Morador de Teste**.
 2. Entre como **morador**, confira a encomenda em **Minhas encomendas** e marque o aviso de recebimento como lido em **Notificações**.

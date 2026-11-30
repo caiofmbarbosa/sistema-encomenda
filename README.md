@@ -14,7 +14,7 @@ As tabelas de domínio são `unidade`, `usuario`, `vinculo`, `encomenda`, `event
 
 Pré-requisitos locais: JDK 21 LTS, Maven 3.9, Node.js 22 e npm. Configure o JAVA_HOME do Maven para o JDK 21.
 
-No IntelliJ IDEA, importe o arquivo `backend/pom.xml` como projeto Maven. Em Project Structure, selecione o JDK 21 como Project SDK.
+No IntelliJ IDEA, importe o arquivo `backend/pom.xml` como projeto Maven. Em **Project Structure**, selecione o JDK 21 como **Project SDK**. Se o projeto já estiver aberto, use **Reload All Maven Projects**. No ambiente Windows configurado, o JDK está em `C:\Program Files\Java\jdk-21`.
 
 A partir da raiz, inicie o backend:
 
@@ -35,7 +35,22 @@ Abra [http://localhost:5173](http://localhost:5173). O Vite encaminha `/api` ao 
 
 O endpoint `POST /api/login` recebe `username` e `password` em JSON. O React envia o JWT no cabeçalho `Authorization: Bearer …` e usa `sessionStorage` para manter o login ao recarregar a aba. O token expira após 30 minutos e a saída remove a cópia salva nessa aba.
 
-## Dados de demonstração
+## Contas de teste no Neon
+
+As contas estão cadastradas em **sistema-encomenda → production → neondb**. Inicie o backend normalmente com a configuração desse banco em `backend/.env.local` e use as senhas entregues no chat de cadastro.
+
+| Perfil | Usuário | Fluxo para testar |
+| --- | --- | --- |
+| Porteiro (`PORTARIA`) | `porteiro.teste` | Registrar encomendas, consultar pendências e confirmar retirada, devolução ou cancelamento. |
+| Morador (`MORADOR`) | `morador.teste` | Acompanhar as próprias encomendas na unidade ativa `TESTE-101` e ler notificações. |
+| Síndico (`ADMIN`) | `sindico.teste` | Consultar encomendas e seu histórico de movimentação. |
+
+1. Entre como **porteiro** e registre uma encomenda para **TESTE-101 / Morador de Teste**.
+2. Entre como **morador**, confira a encomenda em **Minhas encomendas** e marque o aviso de recebimento como lido em **Notificações**.
+3. Volte ao perfil de **porteiro**, abra o detalhe da encomenda e confirme a retirada com o nome de quem a retirou. Para testar devolução e cancelamento, use outros registros pendentes.
+4. Entre como **síndico** e consulte o **Histórico** para conferir a situação, as datas e os responsáveis.
+
+## Dados de demonstração em um banco separado
 
 Para usar as contas fictícias, selecione um banco de desenvolvimento sem usuários e execute o backend com `SPRING_PROFILES_ACTIVE=demo` e `PORTARIA_DEMO_PASSWORD` definida. A inicialização cria as contas `portaria`, `morador`, `paulo` e `admin`, todas com a senha fornecida. O frontend exibe os nomes dessas contas na tela de login quando iniciado com `VITE_DEMO=true`.
 
